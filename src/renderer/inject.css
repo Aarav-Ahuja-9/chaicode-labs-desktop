@@ -1,0 +1,136 @@
+/* ==========================================================================
+   ChaiCode Labs Desktop — Platform-Aware Titlebar & Scrollbar Styles
+   ========================================================================== */
+
+/* Windows & Linux: dedicated 32px drag bar above page content so headers remain 100% clickable */
+html[data-platform="win32"],
+html[data-platform="linux"] {
+  padding-top: 32px !important;
+  scroll-padding-top: 32px !important;
+}
+
+html[data-platform="win32"] #chaicode-drag-bar,
+html[data-platform="linux"] #chaicode-drag-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 140px;
+  height: 32px;
+  background: #09090B;
+  -webkit-app-region: drag;
+  z-index: 2147483647;
+  user-select: none;
+}
+
+html[data-platform="win32"] #chaicode-drag-bar-cap,
+html[data-platform="linux"] #chaicode-drag-bar-cap {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 140px;
+  height: 32px;
+  background: #09090B;
+  -webkit-app-region: no-drag;
+  pointer-events: none;
+  z-index: 2147483646;
+}
+
+/* Explicitly guarantee Windows/Linux web headers never steal click events */
+html[data-platform="win32"] header,
+html[data-platform="win32"] nav,
+html[data-platform="linux"] header,
+html[data-platform="linux"] nav {
+  -webkit-app-region: no-drag;
+}
+
+/* macOS: hiddenInset traffic-light clearance beside the top logo */
+html[data-platform="darwin"] {
+  padding-top: 0 !important;
+  scroll-padding-top: 0 !important;
+}
+
+html[data-platform="darwin"] [data-chaicode-mac-top-bar="true"],
+html[data-platform="darwin"] body > header,
+html[data-platform="darwin"] body > nav {
+  -webkit-app-region: drag;
+}
+
+html[data-platform="darwin"] [data-chaicode-mac-top-bar="true"] > div,
+html[data-platform="darwin"] [data-chaicode-mac-top-bar="true"] > nav,
+html[data-platform="darwin"] body > header > div,
+html[data-platform="darwin"] body > header > nav,
+html[data-platform="darwin"] body > nav > div {
+  padding-left: 84px !important;
+}
+
+html[data-platform="darwin"] a,
+html[data-platform="darwin"] button,
+html[data-platform="darwin"] input,
+html[data-platform="darwin"] select,
+html[data-platform="darwin"] textarea,
+html[data-platform="darwin"] label,
+html[data-platform="darwin"] [role="button"],
+html[data-platform="darwin"] [role="link"],
+html[data-platform="darwin"] [role="menuitem"],
+html[data-platform="darwin"] [role="tab"],
+html[data-platform="darwin"] [tabindex] {
+  -webkit-app-region: no-drag !important;
+}
+
+/* Hide Windows drag bar on macOS */
+html[data-platform="darwin"] #chaicode-drag-bar,
+html[data-platform="darwin"] #chaicode-drag-bar-cap {
+  display: none !important;
+}
+
+/* Clean, minimal scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(161, 161, 170, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(161, 161, 170, 0.45);
+}
+
+/* Subtle offline status banner */
+#chaicode-offline-banner {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  border-radius: 9999px;
+  background: #18181B;
+  border: 1px solid #3F3F46;
+  color: #F4F4F5;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  z-index: 2147483645;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  -webkit-app-region: no-drag;
+}
+
+#chaicode-offline-banner.is-visible {
+  display: inline-flex;
+}
+
+#chaicode-offline-banner .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #F59E0B;
+}
