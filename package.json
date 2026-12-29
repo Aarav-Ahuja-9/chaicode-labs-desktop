@@ -54,7 +54,7 @@
         }
       ],
       "icon": "assets/icon.png",
-      "artifactName": "${productName}-${version}-${arch}-${target}.${ext}"
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
     },
     "nsis": {
       "oneClick": false,
@@ -62,7 +62,11 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "ChaiCode Labs"
+      "shortcutName": "ChaiCode Labs",
+      "artifactName": "${productName}-${version}-${arch}-nsis.${ext}"
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-${arch}-portable.${ext}"
     },
     "mac": {
       "category": "public.app-category.developer-tools",
