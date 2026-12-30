@@ -1,0 +1,63 @@
+name: Build macOS Universal DMG
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-macos:
+    name: Build macOS Universal (Apple Silicon + Intel)
+    runs-on: macos-latest
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: false
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Generate assets/icon.icns from assets/icon.png
+        run: |
+          set -euo pipefail
+          ICONSET_DIR="assets/icon.iconset"
+          rm -rf "$ICONSET_DIR" assets/icon.icns
+          mkdir -p "$ICONSET_DIR"
+          sips -z 16 16     assets/icon.png --out "$ICONSET_DIR/icon_16x16.png"
+          sips -z 32 32     assets/icon.png --out "$ICONSET_DIR/icon_16x16@2x.png"
+          sips -z 32 32     assets/icon.png --out "$ICONSET_DIR/icon_32x32.png"
+          sips -z 64 64     assets/icon.png --out "$ICONSET_DIR/icon_32x32@2x.png"
+          sips -z 128 128   assets/icon.png --out "$ICONSET_DIR/icon_128x128.png"
+          sips -z 256 256   assets/icon.png --out "$ICONSET_DIR/icon_128x128@2x.png"
+          sips -z 256 256   assets/icon.png --out "$ICONSET_DIR/icon_256x256.png"
+          sips -z 512 512   assets/icon.png --out "$ICONSET_DIR/icon_256x256@2x.png"
+          sips -z 512 512   assets/icon.png --out "$ICONSET_DIR/icon_512x512.png"
+          sips -z 1024 1024 assets/icon.png --out "$ICONSET_DIR/icon_512x512@2x.png"
+          iconutil -c icns "$ICONSET_DIR" -o assets/icon.icns
+          rm -rf "$ICONSET_DIR"
+          ls -lh assets/icon.icns
+
+      - name: Install dependencies and build
+        run: npm ci && npm run build
+
+      - name: Package universal macOS DMG & ZIP
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+        run: npx electron-builder --mac --universal
+
+      - name: Upload macOS artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: chaicode-labs-macos-universal
+          path: |
+            release/*.dmg
+            release/*.zip
+          if-no-files-found: error

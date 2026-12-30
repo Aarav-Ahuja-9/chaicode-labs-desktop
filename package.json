@@ -14,7 +14,7 @@
     "build": "tsc -p tsconfig.json && npm run copy:assets",
     "dev": "npm run build && electron .",
     "dist:win": "npm run build && electron-builder --win --x64 --publish never",
-    "dist:mac": "npm run build && electron-builder --mac --universal --publish never"
+    "dist:mac": "npm run build && electron-builder --mac --universal"
   },
   "dependencies": {},
   "devDependencies": {
@@ -24,7 +24,7 @@
     "typescript": "^5.8.2"
   },
   "build": {
-    "appId": "com.chaicode.labs.desktop",
+    "appId": "com.chaicode.labs",
     "productName": "ChaiCode Labs",
     "copyright": "Copyright © 2026 ChaiCode Labs",
     "directories": {
@@ -70,10 +70,12 @@
     },
     "mac": {
       "category": "public.app-category.developer-tools",
-      "icon": "assets/icon.png",
-      "hardenedRuntime": false,
+      "icon": "assets/icon.icns",
+      "hardenedRuntime": true,
       "gatekeeperAssess": false,
       "identity": null,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
       "target": [
         {
           "target": "dmg",
@@ -89,6 +91,23 @@
         }
       ],
       "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "dmg": {
+      "title": "ChaiCode Labs",
+      "iconSize": 100,
+      "contents": [
+        {
+          "x": 160,
+          "y": 200,
+          "type": "file"
+        },
+        {
+          "x": 380,
+          "y": 200,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
     }
   }
 }

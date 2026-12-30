@@ -39,6 +39,26 @@ jobs:
         if: runner.os == 'Windows'
         run: npm run dist:win
 
+      - name: Generate assets/icon.icns from assets/icon.png (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          set -euo pipefail
+          ICONSET_DIR="assets/icon.iconset"
+          rm -rf "$ICONSET_DIR" assets/icon.icns
+          mkdir -p "$ICONSET_DIR"
+          sips -z 16 16     assets/icon.png --out "$ICONSET_DIR/icon_16x16.png"
+          sips -z 32 32     assets/icon.png --out "$ICONSET_DIR/icon_16x16@2x.png"
+          sips -z 32 32     assets/icon.png --out "$ICONSET_DIR/icon_32x32.png"
+          sips -z 64 64     assets/icon.png --out "$ICONSET_DIR/icon_32x32@2x.png"
+          sips -z 128 128   assets/icon.png --out "$ICONSET_DIR/icon_128x128.png"
+          sips -z 256 256   assets/icon.png --out "$ICONSET_DIR/icon_128x128@2x.png"
+          sips -z 256 256   assets/icon.png --out "$ICONSET_DIR/icon_256x256.png"
+          sips -z 512 512   assets/icon.png --out "$ICONSET_DIR/icon_256x256@2x.png"
+          sips -z 512 512   assets/icon.png --out "$ICONSET_DIR/icon_512x512.png"
+          sips -z 1024 1024 assets/icon.png --out "$ICONSET_DIR/icon_512x512@2x.png"
+          iconutil -c icns "$ICONSET_DIR" -o assets/icon.icns
+          rm -rf "$ICONSET_DIR"
+
       - name: Build macOS universal installers (DMG & ZIP)
         if: runner.os == 'macOS'
         run: npm run dist:mac
